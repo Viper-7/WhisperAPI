@@ -1,0 +1,17 @@
+[Unit]
+Description=Whisper HTTP API (whisper-large-v3)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/whisper
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/default/whisper-api
+ExecStart=/bin/bash -lc 'source /root/miniconda3/etc/profile.d/conda.sh && conda activate whisper && exec uvicorn whisper_api:app --host 0.0.0.0 --port 8130 --workers 1 --access-log'
+Restart=always
+RestartSec=3
+TimeoutStartSec=600
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
